@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="20" alignment="TOP_CENTER" style="-fx-background-color: #f4f7f6;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.hospital.controller.RezervasyonController">
+    <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
+
+    <HBox spacing="15" alignment="CENTER_LEFT">
+        <Button text="← Geri" onAction="#geriDon" style="-fx-background-color: #7f8c8d; -fx-text-fill: white;"/>
+        <Label text="Yeni Rezervasyon Oluştur" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+    </HBox>
+
+    <Separator/>
+
+    <GridPane vgap="15" hgap="15" alignment="CENTER" style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 0);">
+
+        <Label text="Hasta Seçimi:" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+        <ComboBox fx:id="comboHasta" prefWidth="300" promptText="Bir hasta seçiniz..." GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Yatak Seçimi:" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+        <ComboBox fx:id="comboYatak" prefWidth="300" promptText="Müsait yatak seçiniz..." GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Giriş Tarihi:" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+        <DatePicker fx:id="dpGiris" prefWidth="300" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Çıkış Tarihi:" GridPane.rowIndex="3" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+        <DatePicker fx:id="dpCikis" prefWidth="300" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Button text="Rezervasyonu Tamamla" onAction="#rezervasyonuKaydet" prefWidth="300" prefHeight="40"
+                style="-fx-background-color: #e67e22; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;"
+                GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+    </GridPane>
+</VBox>

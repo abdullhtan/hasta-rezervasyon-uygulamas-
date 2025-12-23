@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox alignment="TOP_CENTER" spacing="15" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.hospital.controller.AnaPanelController" style="-fx-background-color: #f4f7f6;">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Hastane Yatak Yönetim Sistemi" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+
+    <HBox spacing="15" alignment="CENTER">
+        <Button text="Hasta Kayıtları" onAction="#hastalariGoster" style="-fx-background-color: #2ecc71; -fx-text-fill: white;" />
+        <Button text="Yeni Rezervasyon" onAction="#rezervasyonGoster" style="-fx-background-color: #e67e22; -fx-text-fill: white;" />
+    </HBox>
+
+    <Separator />
+
+    <HBox spacing="10" alignment="CENTER" style="-fx-background-color: white; -fx-padding: 10; -fx-background-radius: 5;">
+        <Label text="Yeni Yatak:" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="txtOdaNo" promptText="Oda No" prefWidth="80"/>
+        <TextField fx:id="txtYatakNo" promptText="Yatak No" prefWidth="80"/>
+        <Button text="Ekle" onAction="#yatakEkle" style="-fx-background-color: #27ae60; -fx-text-fill: white;" />
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER" style="-fx-background-color: white; -fx-padding: 10; -fx-background-radius: 5;">
+        <Label text="Seçili Yatak İşlemleri:" style="-fx-font-weight: bold;"/>
+        <ComboBox fx:id="comboDurum" promptText="Durum Seç" prefWidth="120"/>
+        <Button text="Durumu Güncelle" onAction="#durumDegistir" style="-fx-background-color: #f1c40f;" />
+        <Button text="Yatağı Sil" onAction="#yatakSil" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" />
+    </HBox>
+
+    <VBox spacing="5" VBox.vgrow="ALWAYS">
+        <Label text="Güncel Yatak Listesi" style="-fx-font-weight: bold;" />
+        <TableView fx:id="yatakTablosu" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="sutunOda" text="Oda No" prefWidth="120" />
+                <TableColumn fx:id="sutunYatak" text="Yatak No" prefWidth="120" />
+                <TableColumn fx:id="sutunDurum" text="Durum" prefWidth="150" />
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>
